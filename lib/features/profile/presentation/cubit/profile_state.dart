@@ -1,0 +1,15 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../../core/error/failure.dart';
+import '../../domain/entities/profile.dart';
+
+part 'profile_state.freezed.dart';
+
+/// STUB sealed state.
+@freezed
+class ProfileState with _$ProfileState {
+  const factory ProfileState.initial() = ProfileInitial;
+  const factory ProfileState.loading() = ProfileLoading;
+  const factory ProfileState.loaded(Profile profile) = ProfileLoaded;
+  const factory ProfileState.error(Failure failure) = ProfileError;
+}

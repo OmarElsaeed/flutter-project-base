@@ -1,0 +1,40 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+
+import '../theme/app_colors.dart';
+
+/// Wraps [CachedNetworkImage] so every remote image gets the same placeholder
+/// and error treatment, and so features depend on this widget rather than the
+/// caching package directly.
+class AppNetworkImage extends StatelessWidget {
+  const AppNetworkImage({
+    super.key,
+    required this.url,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+  });
+
+  final String url;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+
+  @override
+  Widget build(BuildContext context) {
+    return CachedNetworkImage(
+      imageUrl: url,
+      width: width,
+      height: height,
+      fit: fit,
+      placeholder: (context, _) => const ColoredBox(
+        color: AppColors.border,
+        child: SizedBox.expand(),
+      ),
+      errorWidget: (context, _, __) => const ColoredBox(
+        color: AppColors.border,
+        child: Icon(Icons.broken_image, color: AppColors.disabled),
+      ),
+    );
+  }
+}
